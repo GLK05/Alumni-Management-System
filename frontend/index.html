@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Alumni Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#2d486d",
+                        "surface-tint": "#455f87",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-fixed": "#261a00",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c4c6cf",
+                        "primary": "#022448",
+                        "primary-fixed-dim": "#adc8f5",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "outline": "#74777f",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3b",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-surface-variant": "#43474e",
+                        "secondary-fixed-dim": "#f6be39",
+                        "tertiary-container": "#2a3a4f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc8f5",
+                        "on-primary-container": "#8aa4cf",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "tertiary": "#142538",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary-fixed": "#ffdfa0",
+                        "secondary-container": "#ffc641",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#715300",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#d5e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#1e3a5f",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#94a4bd",
+                        "on-background": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "secondary": "#795900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-background {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8) 0%, rgba(243, 244, 245, 0.4) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component Fragment - Suppressed Links as per Auth Page rules) -->
+<nav class="docked full-width top-0 border-b border-outline-variant flex justify-between items-center w-full h-16 px-gutter max-w-container-max mx-auto bg-surface-container-lowest">
+<div class="flex items-center gap-stack-sm">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">Alumni Connect</span>
+</div>
+<div class="flex gap-stack-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-opacity" href="register.html">Register</a>
+</div>
+</nav>
+<main class="flex-grow flex items-center justify-center px-margin-mobile py-stack-lg relative overflow-hidden">
+<!-- Ambient Decorative Element -->
+<div class="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-primary opacity-[0.03] rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[300px] h-[300px] bg-secondary opacity-[0.05] rounded-full blur-[80px]"></div>
+<!-- Login Card -->
+<div class="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] rounded-lg p-stack-lg z-10">
+<!-- Header Section -->
+<div class="flex flex-col items-center mb-stack-lg">
+<div class="w-20 h-20 mb-stack-md rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-16 h-16 object-contain" data-alt="A professional and prestigious university crest logo with a shield and laurel leaves, rendered in deep navy blue and gold metallic accents. The style is academic and modern, set against a clean white background, reflecting trust and institutional heritage for an alumni network." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcfy8QR5rzXorWNy7aRKin4L7EKmJ6egQKpmaVTdetJCK4mCkpIR87rLsUAllUzhfSMpXQNX_oWeSBmerb9eNGJeq3maRL8FJd3VP9WFxBEiRq9QxyXHSxhgsCtlaPWBwTNmT0KyfNw0fwwir5uFELYMg6RbrRwwBp-Tgp-TMUPwmpZhkGkjsS_L2aCfrvnEzv7ZpldXs2s_APjHywpPqapqMCgFQt0omzT1iDTDtF6SbY8vlK9ADRhdjWwbkpGX0vlsR93E06uLs"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Login</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 text-center">Welcome back to your university network</p>
+</div>
+<!-- Role Selector Tabs -->
+<div class="mb-stack-lg">
+<div class="flex bg-surface-container-low p-1 rounded-lg border border-outline-variant" id="role-selector">
+<button class="flex-1 py-2 font-label-caps text-label-caps rounded transition-all bg-surface-container-lowest text-primary shadow-sm" data-role="Admin" type="button">Admin</button>
+<button class="flex-1 py-2 font-label-caps text-label-caps rounded transition-all text-on-surface-variant hover:text-primary" data-role="Alumni" type="button">Alumni</button>
+<button class="flex-1 py-2 font-label-caps text-label-caps rounded transition-all text-on-surface-variant hover:text-primary" data-role="Student" type="button">Student</button>
+</div>
+</div>
+<!-- Error message box (hidden by default) -->
+<div class="hidden mb-stack-md p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm text-center" id="errorBox"></div>
+<!-- Form -->
+<form class="space-y-stack-md" id="loginForm">
+<!-- Username/Email -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 ml-1" for="email">Email or Username</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all font-body-lg text-body-lg" id="email" name="email" placeholder="e.g. j.doe@university.edu" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex justify-between items-center mb-1 ml-1">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="password">Password</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline transition-all cursor-pointer" id="forgotPasswordLink">Forgot Password?</a>
+</div>
+<div class="relative group">
+<input class="w-full h-12 px-4 pr-12 rounded-lg border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all font-body-lg text-body-lg" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center" id="togglePassword" type="button">
+<span class="material-symbols-outlined" id="passwordIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-2 px-1">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary transition-all" id="remember" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="remember">Keep me signed in</label>
+</div>
+<!-- Login Button -->
+<button class="w-full h-12 bg-primary text-on-primary font-title-md text-title-md rounded-lg hover:bg-primary-container transition-all active:scale-[0.98] mt-stack-md shadow-md" type="submit">
+                    Login
+                </button>
+</form>
+<!-- Footer -->
+<div class="mt-stack-lg pt-stack-lg border-t border-outline-variant text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary font-semibold hover:underline" href="register.html">Register</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<footer class="py-stack-md px-gutter text-center border-t border-outline-variant bg-surface-container-lowest mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">© 2026 Alumni Connect University Portal. All Rights Reserved.</p>
+</footer>
+<!-- Forgot Password Modal -->
+<div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4" id="forgotPasswordModal">
+  <div class="bg-white rounded-xl p-8 w-full max-w-[420px] shadow-xl">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h2 class="text-xl font-bold text-primary">Reset Password</h2>
+        <p class="text-sm text-on-surface-variant mt-1">We'll send a reset link to your email</p>
+      </div>
+      <button class="text-on-surface-variant hover:text-primary" id="closeForgotModal">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="hidden p-3 mb-4 rounded-lg bg-error-container text-on-error-container text-sm text-center" id="forgotErrorBox"></div>
+    <div class="hidden p-3 mb-4 rounded-lg bg-green-50 border border-green-300 text-green-700 text-sm text-center" id="forgotSuccessBox"></div>
+    <div id="forgotFormSection">
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-on-surface-variant mb-1 ml-1 uppercase tracking-wide">Email Address</label>
+        <input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-base" id="forgotEmail" placeholder="e.g. j.doe@university.edu" type="email"/>
+      </div>
+      <button class="w-full h-12 bg-primary text-white font-semibold rounded-lg hover:bg-primary-container transition-all" id="sendResetBtn">
+        Send Reset Link
+      </button>
+    </div>
+    <p class="text-center text-sm text-on-surface-variant mt-4">
+      Remember your password? <a class="text-primary font-semibold hover:underline cursor-pointer" id="backToLoginLink">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<div class="hidden mb-stack-md p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm text-center" id="errorBox"></div>
+<script>
+    let selectedRole = "Admin"; // default tab on page load
+
+    // Password visibility toggle
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+
+    toggleBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        passwordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    // Role selector logic
+    const roleButtons = document.querySelectorAll('#role-selector button');
+    roleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            roleButtons.forEach(b => {
+                b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.remove('text-on-surface-variant');
+            btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+            selectedRole = btn.dataset.role;
+            hideError();
+        });
+    });
+
+    function showError(message) {
+        const box = document.getElementById('errorBox');
+        box.textContent = message;
+        box.classList.remove('hidden');
+    }
+
+    function hideError() {
+        const box = document.getElementById('errorBox');
+        box.classList.add('hidden');
+    }
+
+    // Form submission - calls real backend
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideError();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const role = selectedRole.toLowerCase(); // "admin" | "alumni" | "student"
+
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Signing In...";
+
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, role }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                showError(data.message || 'Login failed');
+                return;
+            }
+
+            // Save token + user info for use on dashboard pages
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            // Redirect based on role
+            if (role === 'admin') window.location.href = 'admin.html';
+            else if (role === 'alumni') window.location.href = 'alumni.html';
+            else window.location.href = 'student.html';
+
+        } catch (err) {
+            showError('Could not connect to server. Is the backend running?');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
+        }
+    });
+    // Forgot Password Modal
+    const forgotModal = document.getElementById('forgotPasswordModal');
+    document.getElementById('forgotPasswordLink').addEventListener('click', () => {
+        forgotModal.classList.remove('hidden');
+        forgotModal.classList.add('flex');
+    });
+    document.getElementById('closeForgotModal').addEventListener('click', closeForgot);
+    document.getElementById('backToLoginLink').addEventListener('click', closeForgot);
+    forgotModal.addEventListener('click', (e) => { if (e.target === forgotModal) closeForgot(); });
+
+    function closeForgot() {
+        forgotModal.classList.add('hidden');
+        forgotModal.classList.remove('flex');
+        document.getElementById('forgotErrorBox').classList.add('hidden');
+        document.getElementById('forgotSuccessBox').classList.add('hidden');
+        document.getElementById('forgotEmail').value = '';
+        document.getElementById('forgotFormSection').classList.remove('hidden');
+    }
+
+    document.getElementById('sendResetBtn').addEventListener('click', async () => {
+        const email = document.getElementById('forgotEmail').value.trim();
+        const errBox = document.getElementById('forgotErrorBox');
+        const successBox = document.getElementById('forgotSuccessBox');
+        errBox.classList.add('hidden');
+        successBox.classList.add('hidden');
+
+        if (!email) {
+            errBox.textContent = 'Please enter your email address.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        const btn = document.getElementById('sendResetBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        try {
+            const res = await fetch('http://localhost:5000/api/auth/forgot-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            document.getElementById('forgotFormSection').classList.add('hidden');
+            successBox.innerHTML = `<span class="font-bold">Check your inbox!</span><br>A password reset link has been sent to <strong>${email}</strong>. It expires in 1 hour.`;
+            successBox.classList.remove('hidden');
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Send Reset Link';
+        }
+    });
+</script>

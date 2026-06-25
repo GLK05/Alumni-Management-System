@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Dashboard | Alumni Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; z-index: 100;
+        }
+        .input-style {
+            width: 100%; padding: 10px 14px; border-radius: 8px;
+            border: 1px solid #c4c6cf; font-size: 14px;
+        }
+        .input-style:focus { outline: none; border-color: #022448; box-shadow: 0 0 0 2px rgba(2,36,72,0.1); }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#2d486d", "surface-tint": "#455f87",
+                        "surface-container-high": "#e7e8e9", "on-secondary-fixed": "#261a00",
+                        "surface-bright": "#f8f9fa", "outline-variant": "#c4c6cf",
+                        "primary": "#022448", "primary-fixed-dim": "#adc8f5",
+                        "surface-container-low": "#f3f4f5", "tertiary-fixed-dim": "#b7c8e1",
+                        "outline": "#74777f", "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#5c4300",
+                        "on-surface-variant": "#43474e", "secondary-fixed-dim": "#f6be39",
+                        "tertiary-container": "#2a3a4f", "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff", "inverse-primary": "#adc8f5",
+                        "on-primary-container": "#8aa4cf", "on-tertiary-fixed": "#0b1c30",
+                        "error": "#ba1a1a", "on-surface": "#191c1d", "tertiary": "#142538",
+                        "on-tertiary": "#ffffff", "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#d3e4fe", "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#38485d", "secondary-fixed": "#ffdfa0",
+                        "secondary-container": "#ffc641", "background": "#f8f9fa",
+                        "on-secondary-container": "#715300", "on-primary": "#ffffff",
+                        "surface-dim": "#d9dadb", "primary-fixed": "#d5e3ff",
+                        "on-error": "#ffffff", "surface-container": "#edeeef",
+                        "primary-container": "#1e3a5f", "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2", "error-container": "#ffdad6",
+                        "on-tertiary-container": "#94a4bd", "on-background": "#191c1d",
+                        "surface-variant": "#e1e3e4", "secondary": "#795900"
+                    },
+                    "borderRadius": { "DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": {
+                        "stack-lg": "32px", "container-max": "1280px", "margin-mobile": "16px",
+                        "sidebar-width": "260px", "stack-sm": "8px", "stack-md": "16px", "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"],
+                        "title-md": ["Inter"], "display-lg": ["Inter"], "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary flex flex-col py-stack-lg shadow-md z-50">
+<div class="px-stack-md mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-primary">Alumni Connect</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container opacity-80">University Portal</p>
+</div>
+<nav class="flex-1 px-stack-sm space-y-2 overflow-y-auto custom-scrollbar">
+<a class="nav-tab-link flex items-center gap-stack-md px-stack-md py-stack-sm bg-secondary-container text-on-secondary-container rounded-lg transition-colors" data-tab="dashboard" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="nav-tab-link flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" data-tab="directory" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm text-body-sm">Alumni Directory</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="JobPosts.html">
+<span class="material-symbols-outlined">work</span>
+<span class="font-body-sm text-body-sm">Job Opportunities</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="Announcements.html">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-body-sm text-body-sm">Announcements</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="Profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-sm text-body-sm">My Profile</span>
+</a>
+</nav>
+<div class="px-stack-sm mt-auto space-y-1">
+<button class="w-full flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" id="themeToggleBtn" style="background:none; border:none;">
+<span class="material-symbols-outlined">dark_mode</span>
+<span class="font-body-sm text-body-sm">Toggle Theme</span>
+</button>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-error-container hover:text-on-error-container hover:opacity-100 transition-colors rounded-lg" href="#" id="logoutBtn">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[260px] min-h-screen p-gutter max-w-container-max mx-auto">
+<header class="flex justify-between items-center mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary" id="dashboardTitle">Student Dashboard</h2>
+<p class="font-body-sm text-on-surface-variant" id="welcomeText">Welcome back. Explore your university network.</p>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="h-10 w-10 rounded-full border-2 border-secondary bg-primary/10 flex items-center justify-center">
+<span class="font-bold text-primary text-sm" id="avatarInitials">--</span>
+</div>
+</div>
+</header>
+
+<!-- ===================== DASHBOARD TAB ===================== -->
+<div class="tab-section active" id="tab-dashboard">
+<div class="grid grid-cols-12 gap-gutter">
+<section class="col-span-12 lg:col-span-8 relative overflow-hidden rounded-xl h-64 bg-primary p-stack-lg flex flex-col justify-end">
+<div class="relative z-10">
+<h3 class="font-display-lg text-display-lg text-white mb-stack-sm">Connect with Excellence</h3>
+<p class="font-body-lg text-on-primary-container max-w-lg">Access your university's alumni network for mentorship, job opportunities, and career guidance.</p>
+</div>
+</section>
+<div class="col-span-12 lg:col-span-4 grid grid-cols-1 gap-stack-md">
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-lg flex items-center gap-stack-md shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Verified Alumni</p>
+<p class="font-title-md text-title-md text-primary" id="statAlumniCount">—</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-lg flex items-center gap-stack-md shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">work_outline</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Open Job Posts</p>
+<p class="font-title-md text-title-md text-primary" id="statJobsCount">—</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-lg flex items-center gap-stack-md shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Announcements</p>
+<p class="font-title-md text-title-md text-primary" id="statEventsCount">—</p>
+</div>
+</div>
+</div>
+<section class="col-span-12 lg:col-span-5 bg-secondary-container p-stack-lg rounded-xl flex flex-col justify-between group cursor-pointer hover:shadow-lg transition-all border border-secondary nav-tab-link" data-tab="directory">
+<div>
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-stack-md shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">search_insights</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg text-on-secondary-container mb-stack-sm">Browse Alumni Directory</h4>
+<p class="font-body-sm text-on-secondary-container opacity-80">Find mentors based on department or current company. Apply for mentorship with one click.</p>
+</div>
+<div class="mt-stack-lg flex items-center gap-stack-sm text-on-secondary-container font-bold">
+<span>Explore Profiles</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</section>
+<section class="col-span-12 lg:col-span-7 space-y-gutter">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-primary">Latest Updates</h4>
+</div>
+<div class="space-y-stack-md" id="dashboardFeed">
+<p class="text-center text-on-surface-variant text-sm py-8">Loading...</p>
+</div>
+</section>
+</div>
+</div>
+
+<!-- ===================== ALUMNI DIRECTORY TAB ===================== -->
+<div class="tab-section" id="tab-directory">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Alumni Directory</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-sm mb-stack-md grid grid-cols-1 md:grid-cols-5 gap-3">
+<input class="px-3 py-2 rounded-lg border border-outline-variant text-sm" id="filterDepartment" placeholder="Department" type="text"/>
+<input class="px-3 py-2 rounded-lg border border-outline-variant text-sm" id="filterYear" placeholder="Graduation Year" type="number"/>
+<input class="px-3 py-2 rounded-lg border border-outline-variant text-sm" id="filterCompany" placeholder="Company" type="text"/>
+<input class="px-3 py-2 rounded-lg border border-outline-variant text-sm" id="filterSkills" placeholder="Skills (comma separated)" type="text"/>
+<div class="flex gap-2">
+<button class="flex-1 px-3 py-2 bg-primary text-white rounded-lg text-sm font-bold hover:bg-primary-container transition-colors" id="applyFilterBtn">Search</button>
+<button class="px-3 py-2 border border-outline-variant rounded-lg text-sm font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors" id="clearFilterBtn">Clear</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md" id="directoryList">
+<p class="text-center text-on-surface-variant text-sm py-8 col-span-full">Loading...</p>
+</div>
+</div>
+
+<!-- ===================== JOB OPPORTUNITIES TAB ===================== -->
+<div class="tab-section" id="tab-jobs">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Job Opportunities</h3>
+</div>
+<div class="space-y-stack-md" id="jobsList">
+<p class="text-center text-on-surface-variant text-sm py-8">Loading...</p>
+</div>
+</div>
+
+<!-- ===================== ANNOUNCEMENTS TAB ===================== -->
+<div class="tab-section" id="tab-announcements">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Announcements & Events</h3>
+</div>
+<div class="space-y-stack-md" id="announcementsFullList">
+<p class="text-center text-on-surface-variant text-sm py-8">Loading...</p>
+</div>
+</div>
+
+</main>
+
+<!-- Mentorship Request Modal -->
+<div class="modal-overlay hidden" id="mentorshipModalOverlay">
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg max-w-md w-full mx-4">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Request Mentorship</h3>
+<button class="text-on-surface-variant hover:text-primary" id="closeMentorshipModal">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-stack-md">Sending a mentorship request to <span class="font-bold text-primary" id="mentorshipTargetName"></span></p>
+<div class="hidden p-3 mb-stack-sm rounded-lg bg-error-container text-on-error-container font-body-sm text-sm text-center" id="mentorshipErrorBox"></div>
+<div class="hidden p-3 mb-stack-sm rounded-lg bg-green-50 border-2 border-green-500 text-green-700 font-bold text-sm text-center" id="mentorshipSuccessBox"></div>
+<form id="mentorshipForm">
+<input id="mentorshipAlumniId" type="hidden"/>
+<textarea class="input-style" id="mentorshipMessage" placeholder="Briefly introduce yourself and what you'd like guidance on (optional)" rows="4"></textarea>
+<button class="w-full py-3 bg-primary text-on-primary rounded-lg font-bold hover:bg-primary-container transition-colors mt-3" type="submit">
+                    Send Request
+                </button>
+</form>
+</div>
+</div>
+
+<script src="theme.js"></script>
+<script>
+        const API_BASE = 'http://localhost:5000/api';
+        const token = localStorage.getItem('token');
+        const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        if (!token || !currentUser || currentUser.role !== 'student') {
+            window.location.href = 'index.html';
+        }
+
+        async function apiGet(path) {
+            const res = await fetch(`${API_BASE}${path}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        async function apiPost(path, body) {
+            const res = await fetch(`${API_BASE}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        function initials(name) {
+            if (!name) return '?';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function timeAgo(dateStr) {
+            const diff = Date.now() - new Date(dateStr).getTime();
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            if (days === 0) return 'Today';
+            if (days === 1) return '1 day ago';
+            return `${days} days ago`;
+        }
+
+        document.getElementById('avatarInitials').textContent = initials(currentUser.name);
+        document.getElementById('welcomeText').textContent = `Welcome back, ${currentUser.name}. Explore your university network.`;
+
+        let currentProfile = null;
+        let allEvents = [];
+        let allJobs = [];
+        let allAlumni = [];
+        let myMentorshipRequests = [];
+
+        // ---- Tab switching ----
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            document.querySelectorAll('.nav-tab-link').forEach(link => {
+                link.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                link.classList.add('text-on-primary-container', 'opacity-80');
+            });
+            document.querySelectorAll(`.nav-tab-link[data-tab="${tabName}"]`).forEach(link => {
+                if (link.closest('aside')) {
+                    link.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                    link.classList.remove('text-on-primary-container', 'opacity-80');
+                }
+            });
+        }
+
+        document.querySelectorAll('.nav-tab-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.dataset.tab);
+            });
+        });
+
+        // ---- Render functions ----
+        function renderDashboardFeed() {
+            const container = document.getElementById('dashboardFeed');
+            const combined = [
+                ...allEvents.slice(0, 2).map(e => ({ ...e, _feedType: 'event' })),
+                ...allJobs.slice(0, 2).map(j => ({ ...j, _feedType: 'job' })),
+            ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            if (combined.length === 0) {
+                container.innerHTML = `<p class="text-center text-on-surface-variant text-sm py-8 bg-surface-container-lowest border border-outline-variant rounded-lg">No updates yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = combined.map(item => {
+                if (item._feedType === 'event') {
+                    return `
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-primary transition-colors">
+                            <div class="flex gap-stack-md">
+                                <div class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center text-white shrink-0">
+                                    <span class="material-symbols-outlined">campaign</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h5 class="font-title-md text-body-lg font-bold text-primary">${item.title}</h5>
+                                        <span class="font-label-caps text-label-caps px-2 py-1 bg-surface-container rounded text-on-surface-variant shrink-0 ml-2">${timeAgo(item.createdAt)}</span>
+                                    </div>
+                                    <p class="font-body-sm text-on-surface-variant">${item.description || ''}</p>
+                                </div>
+                            </div>
+                        </div>`;
+                } else {
+                    return `
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-secondary transition-colors">
+                            <div class="flex gap-stack-md">
+                                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">work</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <div>
+                                            <h5 class="font-title-md text-body-lg font-bold text-primary">${item.title}</h5>
+                                            <p class="font-body-sm text-on-surface-variant">${item.company}${item.location ? ' • ' + item.location : ''}</p>
+                                        </div>
+                                        <span class="font-label-caps text-label-caps px-2 py-1 bg-secondary-container/20 text-secondary rounded shrink-0 ml-2">New Job</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            }).join('');
+        }
+
+        function renderDirectory() {
+            const container = document.getElementById('directoryList');
+            if (allAlumni.length === 0) {
+                container.innerHTML = `<p class="text-center text-on-surface-variant text-sm py-8 col-span-full">No approved alumni yet.</p>`;
+                return;
+            }
+            container.innerHTML = allAlumni.map(profile => {
+                const u = profile.user || {};
+
+                const existingRequest = myMentorshipRequests.find(r => r.alumni === u._id);
+                let buttonHtml;
+                if (existingRequest && existingRequest.status === 'pending') {
+                    buttonHtml = `<span class="flex-1 text-center py-2 bg-secondary-container/40 text-on-secondary-container rounded-lg font-bold text-sm">Applied ✓</span>`;
+                } else if (existingRequest && existingRequest.status === 'accepted') {
+                    buttonHtml = `<span class="flex-1 text-center py-2 bg-green-100 text-green-700 rounded-lg font-bold text-sm">Mentoring ✓</span>`;
+                } else {
+                    buttonHtml = `<button class="mentorship-btn flex-1 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-bold text-sm hover:bg-secondary transition-colors" data-id="${u._id}" data-name="${u.name}">Apply for Mentorship</button>`;
+                }
+
+                return `
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-sm flex flex-col">
+                        <div class="flex items-center gap-3 mb-stack-sm">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">${initials(u.name)}</div>
+                            <div>
+                                <p class="font-body-lg font-bold text-primary">${u.name || 'Unknown'}</p>
+                                <p class="font-body-sm text-[12px] text-on-surface-variant">${profile.department || ''}${profile.graduationYear ? ' • Class of ' + profile.graduationYear : ''}</p>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-on-surface-variant mb-1">${profile.designation || ''}${profile.currentCompany ? ' at ' + profile.currentCompany : ''}</p>
+                        <p class="font-body-sm text-[12px] text-on-surface-variant mb-stack-sm">${profile.location || ''}</p>
+                        <div class="flex gap-2 mt-auto">
+                            <a class="flex-1 text-center py-2 border border-outline-variant rounded-lg font-bold text-sm text-primary hover:bg-surface-container-low transition-colors" href="alumni-profile.html?id=${u._id}">
+                                View Profile
+                            </a>
+                            ${buttonHtml}
+                        </div>
+                    </div>`;
+            }).join('');
+
+            container.querySelectorAll('.mentorship-btn').forEach(btn => {
+                btn.addEventListener('click', () => openMentorshipModal(btn.dataset.id, btn.dataset.name));
+            });
+        }
+
+        function renderJobs() {
+            const container = document.getElementById('jobsList');
+            if (allJobs.length === 0) {
+                container.innerHTML = `<p class="text-center text-on-surface-variant text-sm py-8">No job posts yet.</p>`;
+                return;
+            }
+            container.innerHTML = allJobs.map(j => `
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-secondary transition-colors">
+                    <div class="flex justify-between items-start mb-1">
+                        <div>
+                            <h5 class="font-title-md text-body-lg font-bold text-primary">${j.title}</h5>
+                            <p class="font-body-sm text-on-surface-variant">${j.company}${j.location ? ' • ' + j.location : ''}</p>
+                            <p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Posted by ${j.postedBy ? j.postedBy.name : 'Unknown'}</p>
+                        </div>
+                        <span class="font-label-caps text-label-caps px-2 py-1 bg-surface-container rounded text-on-surface-variant shrink-0">${timeAgo(j.createdAt)}</span>
+                    </div>
+                    <p class="font-body-sm text-on-surface-variant mb-stack-sm">${j.description || ''}</p>
+                    <button class="apply-job-btn bg-primary text-white font-label-caps px-stack-md py-2 rounded text-[12px] hover:bg-primary/90" data-id="${j._id}">Apply Now</button>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('.apply-job-btn').forEach(btn => {
+                btn.addEventListener('click', () => handleApplyJob(btn.dataset.id, btn));
+            });
+        }
+
+        function renderAnnouncementsFull() {
+            const container = document.getElementById('announcementsFullList');
+            if (allEvents.length === 0) {
+                container.innerHTML = `<p class="text-center text-on-surface-variant text-sm py-8">No announcements yet.</p>`;
+                return;
+            }
+            container.innerHTML = allEvents.map(ev => `
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-primary transition-colors">
+                    <div class="flex gap-stack-md">
+                        <div class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center text-white shrink-0">
+                            <span class="material-symbols-outlined">${ev.type === 'event' ? 'event' : 'campaign'}</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <h5 class="font-title-md text-body-lg font-bold text-primary">${ev.title}</h5>
+                                <span class="font-label-caps text-label-caps px-2 py-1 bg-surface-container rounded text-on-surface-variant shrink-0 ml-2">${timeAgo(ev.createdAt)}</span>
+                            </div>
+                            <p class="font-body-sm text-on-surface-variant mb-1">${ev.description || ''}</p>
+                            <p class="font-body-sm text-[12px] text-on-surface-variant">Posted by ${ev.createdBy ? ev.createdBy.name + ' (' + ev.createdBy.role + ')' : 'Unknown'}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function handleApplyJob(jobId, btn) {
+            if (!currentProfile || !currentProfile.resumeLink) {
+                alert('Please add a resume to your profile before applying. Redirecting you to your Profile page.');
+                window.location.href = 'Profile.html';
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Applying...';
+            try {
+                await apiPost(`/jobs/${jobId}/apply`, {});
+                btn.textContent = 'Applied ✓';
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-secondary');
+            } catch (err) {
+                alert(err.message);
+                btn.disabled = false;
+                btn.textContent = 'Apply Now';
+            }
+        }
+
+        // ---- Mentorship Modal ----
+        const mentorshipModal = document.getElementById('mentorshipModalOverlay');
+
+        function openMentorshipModal(alumniId, alumniName) {
+            document.getElementById('mentorshipAlumniId').value = alumniId;
+            document.getElementById('mentorshipTargetName').textContent = alumniName;
+            document.getElementById('mentorshipMessage').value = '';
+            document.getElementById('mentorshipErrorBox').classList.add('hidden');
+            document.getElementById('mentorshipSuccessBox').classList.add('hidden');
+            mentorshipModal.classList.remove('hidden');
+        }
+
+        document.getElementById('closeMentorshipModal').addEventListener('click', () => mentorshipModal.classList.add('hidden'));
+        mentorshipModal.addEventListener('click', (e) => { if (e.target === mentorshipModal) mentorshipModal.classList.add('hidden'); });
+
+        document.getElementById('mentorshipForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alumniId = document.getElementById('mentorshipAlumniId').value;
+            const message = document.getElementById('mentorshipMessage').value.trim();
+            const errorBox = document.getElementById('mentorshipErrorBox');
+            const successBox = document.getElementById('mentorshipSuccessBox');
+            const btn = e.target.querySelector('button[type="submit"]');
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            try {
+                await apiPost(`/mentorship/request/${alumniId}`, { message });
+                successBox.textContent = 'Mentorship request sent successfully!';
+                successBox.classList.remove('hidden');
+                errorBox.classList.add('hidden');
+
+                myMentorshipRequests = await apiGet('/mentorship/my-requests');
+                renderDirectory();
+
+                setTimeout(() => mentorshipModal.classList.add('hidden'), 1500);
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Send Request';
+            }
+        });
+
+        // ---- Logout ----
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        // ---- Alumni Directory Search/Filter ----
+        async function searchDirectory() {
+            const department = document.getElementById('filterDepartment').value.trim();
+            const graduationYear = document.getElementById('filterYear').value.trim();
+            const company = document.getElementById('filterCompany').value.trim();
+            const skills = document.getElementById('filterSkills').value.trim();
+
+            const params = new URLSearchParams();
+            if (department) params.append('department', department);
+            if (graduationYear) params.append('graduationYear', graduationYear);
+            if (company) params.append('company', company);
+            if (skills) params.append('skills', skills);
+
+            const container = document.getElementById('directoryList');
+            container.innerHTML = `<p class="text-center text-on-surface-variant text-sm py-8 col-span-full">Searching...</p>`;
+
+            try {
+                allAlumni = await apiGet(`/alumni?${params.toString()}`);
+                document.getElementById('statAlumniCount').textContent = allAlumni.length;
+                renderDirectory();
+            } catch (err) {
+                container.innerHTML = `<p class="text-center text-error text-sm py-8 col-span-full">${err.message}</p>`;
+            }
+        }
+
+        document.getElementById('applyFilterBtn').addEventListener('click', searchDirectory);
+        document.getElementById('clearFilterBtn').addEventListener('click', () => {
+            document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterCompany').value = '';
+            document.getElementById('filterSkills').value = '';
+            searchDirectory();
+        });
+
+        // Allow pressing Enter in any filter field to trigger search
+        ['filterDepartment', 'filterYear', 'filterCompany', 'filterSkills'].forEach(id => {
+            document.getElementById(id).addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchDirectory();
+                }
+            });
+        });
+
+        // ---- Initial load ----
+        async function loadAll() {
+            try {
+                const [profile, events, jobs, directory, requests] = await Promise.all([
+                    apiGet('/students/profile/me'),
+                    apiGet('/events'),
+                    apiGet('/jobs'),
+                    apiGet('/alumni'),
+                    apiGet('/mentorship/my-requests'),
+                ]);
+
+                currentProfile = profile;
+                allEvents = events;
+                allJobs = jobs;
+                allAlumni = directory;
+                myMentorshipRequests = requests;
+
+                document.getElementById('statAlumniCount').textContent = directory.length;
+                document.getElementById('statJobsCount').textContent = jobs.length;
+                document.getElementById('statEventsCount').textContent = events.length;
+
+                renderDashboardFeed();
+                renderDirectory();
+                renderJobs();
+                renderAnnouncementsFull();
+
+            } catch (err) {
+                console.error('Load error:', err);
+            }
+        }
+
+        loadAll();
+    </script>
+</body></html>

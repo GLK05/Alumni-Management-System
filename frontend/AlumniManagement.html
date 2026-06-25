@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alumni Connect | Alumni Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#2d486d", "surface-tint": "#455f87",
+                    "surface-container-high": "#e7e8e9", "on-secondary-fixed": "#261a00",
+                    "surface-bright": "#f8f9fa", "outline-variant": "#c4c6cf",
+                    "primary": "#022448", "primary-fixed-dim": "#adc8f5",
+                    "surface-container-low": "#f3f4f5", "tertiary-fixed-dim": "#b7c8e1",
+                    "outline": "#74777f", "on-error-container": "#93000a",
+                    "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#5c4300",
+                    "on-surface-variant": "#43474e", "secondary-fixed-dim": "#f6be39",
+                    "tertiary-container": "#2a3a4f", "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff", "inverse-primary": "#adc8f5",
+                    "on-primary-container": "#8aa4cf", "on-tertiary-fixed": "#0b1c30",
+                    "error": "#ba1a1a", "on-surface": "#191c1d", "tertiary": "#142538",
+                    "on-tertiary": "#ffffff", "inverse-surface": "#2e3132",
+                    "tertiary-fixed": "#d3e4fe", "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#38485d", "secondary-fixed": "#ffdfa0",
+                    "secondary-container": "#ffc641", "background": "#f8f9fa",
+                    "on-secondary-container": "#715300", "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadb", "primary-fixed": "#d5e3ff",
+                    "on-error": "#ffffff", "surface-container": "#edeeef",
+                    "primary-container": "#1e3a5f", "surface": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2", "error-container": "#ffdad6",
+                    "on-tertiary-container": "#94a4bd", "on-background": "#191c1d",
+                    "surface-variant": "#e1e3e4", "secondary": "#795900"
+            },
+            "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+            "spacing": {
+                    "stack-lg": "32px", "container-max": "1280px", "margin-mobile": "16px",
+                    "sidebar-width": "260px", "stack-sm": "8px", "stack-md": "16px", "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"], "headline-lg-mobile": ["Inter"], "body-lg": ["Inter"],
+                    "title-md": ["Inter"], "display-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        body { background-color: #f8f9fa; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .fade-out { transition: opacity 0.3s ease; opacity: 0; }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; z-index: 100;
+        }
+        .input-style {
+            width: 100%; padding: 10px 14px; border-radius: 8px;
+            border: 1px solid #c4c6cf; font-size: 14px;
+        }
+        .input-style:focus { outline: none; border-color: #022448; box-shadow: 0 0 0 2px rgba(2,36,72,0.1); }
+    </style>
+</head>
+<body class="font-body-lg text-on-surface overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary text-on-primary shadow-md flex flex-col py-stack-lg z-50">
+<div class="px-stack-md mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-primary tracking-tight">Alumni Connect</h1>
+<p class="font-body-sm text-body-sm opacity-70">University Portal</p>
+</div>
+<nav class="flex-1 px-stack-sm space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="admin.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm bg-secondary-container text-on-secondary-container rounded-lg active:scale-[0.98] transition-all" href="AlumniManagement.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm text-body-sm">Alumni Management</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="admin.html#pendingSection">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-body-sm text-body-sm">Pending Approvals</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-sm text-body-sm">Events & Announcements</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-primary-container hover:opacity-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-body-sm text-body-sm">Job Posts</span>
+</a>
+</nav>
+<div class="px-stack-sm mt-auto">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-primary-container opacity-80 hover:bg-error-container hover:text-on-error-container rounded-lg transition-colors" href="#" id="logoutBtn">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-[260px] overflow-y-auto bg-background min-h-screen">
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant h-16 flex items-center justify-between px-gutter">
+<h2 class="font-title-md text-title-md text-primary">Alumni Management</h2>
+<div class="flex items-center gap-stack-md">
+<span class="font-body-sm text-on-surface-variant" id="totalCount">— alumni</span>
+<button class="flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary-container transition-colors" id="openAddAlumniBtn">
+<span class="material-symbols-outlined text-base">person_add</span>
+Add Alumni
+</button>
+</div>
+</header>
+
+<div class="p-gutter max-w-container-max mx-auto space-y-gutter">
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-sm flex flex-col md:flex-row gap-stack-md items-center">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary" id="searchInput" placeholder="Search by name or email..." type="text"/>
+</div>
+<select class="px-4 py-2 rounded-lg border border-outline-variant" id="statusFilter">
+<option value="all">All Statuses</option>
+<option value="approved">Approved</option>
+<option value="pending">Pending</option>
+</select>
+</div>
+
+<!-- Alumni Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Name</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Email</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Department</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Company</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Status</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Joined</th>
+<th class="px-stack-md py-stack-sm font-label-caps text-label-caps text-on-surface-variant">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="alumniTableBody">
+<tr><td class="text-center py-8 text-on-surface-variant text-sm" colspan="7">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Add Alumni Modal -->
+<div class="modal-overlay hidden" id="addAlumniModalOverlay">
+<div class="bg-surface-container-lowest rounded-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-primary">Add Alumni Record</h3>
+<button class="text-on-surface-variant hover:text-primary" id="closeAddAlumniModal">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="hidden p-3 mb-3 rounded-lg bg-error-container text-on-error-container text-sm text-center" id="addAlumniErrorBox"></div>
+<div class="hidden p-3 mb-3 rounded-lg bg-green-50 border-2 border-green-500 text-green-700 font-bold text-sm text-center" id="addAlumniSuccessBox"></div>
+<form class="space-y-3" id="addAlumniForm">
+<div class="grid grid-cols-2 gap-3">
+<input class="input-style" id="addName" placeholder="Full Name" required type="text"/>
+<input class="input-style" id="addEmail" placeholder="Email" required type="email"/>
+</div>
+<input class="input-style" id="addPassword" placeholder="Temporary Password" required type="text"/>
+<div class="grid grid-cols-2 gap-3">
+<input class="input-style" id="addDepartment" placeholder="Department" type="text"/>
+<input class="input-style" id="addGraduationYear" placeholder="Graduation Year" type="number"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<input class="input-style" id="addCompany" placeholder="Current Company" type="text"/>
+<input class="input-style" id="addDesignation" placeholder="Designation" type="text"/>
+</div>
+<input class="input-style" id="addLocation" placeholder="Location" type="text"/>
+<input class="input-style" id="addSkills" placeholder="Skills (comma separated)" type="text"/>
+<input class="input-style" id="addLinkedin" placeholder="LinkedIn URL" type="url"/>
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary-container transition-colors" type="submit">Add Alumni</button>
+</form>
+</div>
+</div>
+
+<!-- Edit Alumni Modal -->
+<div class="modal-overlay hidden" id="editAlumniModalOverlay">
+<div class="bg-surface-container-lowest rounded-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-primary">Edit Alumni Record</h3>
+<button class="text-on-surface-variant hover:text-primary" id="closeEditAlumniModal">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="hidden p-3 mb-3 rounded-lg bg-error-container text-on-error-container text-sm text-center" id="editAlumniErrorBox"></div>
+<div class="hidden p-3 mb-3 rounded-lg bg-green-50 border-2 border-green-500 text-green-700 font-bold text-sm text-center" id="editAlumniSuccessBox"></div>
+<form class="space-y-3" id="editAlumniForm">
+<input id="editAlumniId" type="hidden"/>
+<input class="input-style" id="editName" placeholder="Full Name" required type="text"/>
+<div class="grid grid-cols-2 gap-3">
+<input class="input-style" id="editDepartment" placeholder="Department" type="text"/>
+<input class="input-style" id="editGraduationYear" placeholder="Graduation Year" type="number"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<input class="input-style" id="editCompany" placeholder="Current Company" type="text"/>
+<input class="input-style" id="editDesignation" placeholder="Designation" type="text"/>
+</div>
+<input class="input-style" id="editLocation" placeholder="Location" type="text"/>
+<input class="input-style" id="editSkills" placeholder="Skills (comma separated)" type="text"/>
+<input class="input-style" id="editLinkedin" placeholder="LinkedIn URL" type="url"/>
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary-container transition-colors" type="submit">Save Changes</button>
+</form>
+</div>
+</div>
+
+<script>
+        const API_BASE = 'http://localhost:5000/api';
+        const token = localStorage.getItem('token');
+        const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        if (!token || !currentUser || currentUser.role !== 'admin') {
+            window.location.href = 'index.html';
+        }
+
+        let allAlumni = [];
+
+        async function apiGet(path) {
+            const res = await fetch(`${API_BASE}${path}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        async function apiDelete(path) {
+            const res = await fetch(`${API_BASE}${path}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        async function apiPost(path, body) {
+            const res = await fetch(`${API_BASE}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        async function apiPut(path, body) {
+            const res = await fetch(`${API_BASE}${path}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Request failed');
+            return data;
+        }
+
+        function initials(name) {
+            if (!name) return '?';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function renderTable() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = allAlumni.filter(a => {
+                const matchesSearch = !searchTerm ||
+                    a.name.toLowerCase().includes(searchTerm) ||
+                    a.email.toLowerCase().includes(searchTerm);
+                const matchesStatus = statusFilter === 'all' ||
+                    (statusFilter === 'approved' && a.isApproved) ||
+                    (statusFilter === 'pending' && !a.isApproved);
+                return matchesSearch && matchesStatus;
+            });
+
+            const tbody = document.getElementById('alumniTableBody');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td class="text-center py-8 text-on-surface-variant text-sm" colspan="7">No alumni found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(a => `
+                <tr class="hover:bg-surface-container-low transition-colors" data-id="${a._id}">
+                    <td class="px-stack-md py-stack-md flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">${initials(a.name)}</div>
+                        <span class="font-body-sm text-body-sm font-semibold">${a.name}</span>
+                    </td>
+                    <td class="px-stack-md py-stack-md font-body-sm text-body-sm">${a.email}</td>
+                    <td class="px-stack-md py-stack-md font-body-sm text-body-sm">${a.profile?.department || '—'}</td>
+                    <td class="px-stack-md py-stack-md font-body-sm text-body-sm">${a.profile?.currentCompany || '—'}</td>
+                    <td class="px-stack-md py-stack-md">
+                        <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${a.isApproved ? 'bg-secondary-container/20 text-on-secondary-container' : 'bg-error-container text-on-error-container'}">
+                            ${a.isApproved ? 'Approved' : 'Pending'}
+                        </span>
+                    </td>
+                    <td class="px-stack-md py-stack-md font-body-sm text-body-sm">${formatDate(a.createdAt)}</td>
+                    <td class="px-stack-md py-stack-md">
+                        <div class="flex gap-2">
+                            <button class="edit-btn flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant text-primary text-[12px] font-bold hover:bg-surface-container-low transition-colors" data-id="${a._id}">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                                Edit
+                            </button>
+                            <button class="revoke-btn flex items-center gap-1 px-3 py-1.5 rounded-lg bg-error-container text-on-error-container text-[12px] font-bold hover:bg-error hover:text-white transition-colors" data-id="${a._id}" data-name="${a.name}">
+                                <span class="material-symbols-outlined text-sm">person_remove</span>
+                                Revoke
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => openEditModal(btn.dataset.id));
+            });
+
+            tbody.querySelectorAll('.revoke-btn').forEach(btn => {
+                btn.addEventListener('click', () => handleRevoke(btn.dataset.id, btn.dataset.name));
+            });
+        }
+
+        async function handleRevoke(id, name) {
+            if (!confirm(`Revoke membership for "${name}"? This will permanently delete their account and profile data. This cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                await apiDelete(`/alumni/remove/${id}`);
+                const row = document.querySelector(`tr[data-id="${id}"]`);
+                if (row) {
+                    row.classList.add('fade-out');
+                    setTimeout(() => {
+                        allAlumni = allAlumni.filter(a => a._id !== id);
+                        document.getElementById('totalCount').textContent = `${allAlumni.length} alumni`;
+                        renderTable();
+                    }, 300);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        document.getElementById('statusFilter').addEventListener('change', renderTable);
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        async function loadAlumni() {
+            try {
+                allAlumni = await apiGet('/alumni/manage');
+                document.getElementById('totalCount').textContent = `${allAlumni.length} alumni`;
+                renderTable();
+            } catch (err) {
+                document.getElementById('alumniTableBody').innerHTML =
+                    `<tr><td class="text-center py-8 text-error text-sm" colspan="7">Failed to load. Is the backend running?</td></tr>`;
+            }
+        }
+
+        // ---- Add Alumni Modal ----
+        const addAlumniModal = document.getElementById('addAlumniModalOverlay');
+
+        document.getElementById('openAddAlumniBtn').addEventListener('click', () => {
+            document.getElementById('addAlumniForm').reset();
+            document.getElementById('addAlumniErrorBox').classList.add('hidden');
+            document.getElementById('addAlumniSuccessBox').classList.add('hidden');
+            addAlumniModal.classList.remove('hidden');
+        });
+        document.getElementById('closeAddAlumniModal').addEventListener('click', () => addAlumniModal.classList.add('hidden'));
+        addAlumniModal.addEventListener('click', (e) => { if (e.target === addAlumniModal) addAlumniModal.classList.add('hidden'); });
+
+        document.getElementById('addAlumniForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorBox = document.getElementById('addAlumniErrorBox');
+            const successBox = document.getElementById('addAlumniSuccessBox');
+            errorBox.classList.add('hidden');
+            successBox.classList.add('hidden');
+
+            const payload = {
+                name: document.getElementById('addName').value.trim(),
+                email: document.getElementById('addEmail').value.trim(),
+                password: document.getElementById('addPassword').value,
+                department: document.getElementById('addDepartment').value.trim(),
+                graduationYear: document.getElementById('addGraduationYear').value ? Number(document.getElementById('addGraduationYear').value) : null,
+                currentCompany: document.getElementById('addCompany').value.trim(),
+                designation: document.getElementById('addDesignation').value.trim(),
+                location: document.getElementById('addLocation').value.trim(),
+                skills: document.getElementById('addSkills').value.trim(),
+                linkedin: document.getElementById('addLinkedin').value.trim(),
+            };
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Adding...';
+
+            try {
+                await apiPost('/alumni/add', payload);
+                successBox.textContent = 'Alumni record added successfully!';
+                successBox.classList.remove('hidden');
+                await loadAlumni();
+                setTimeout(() => addAlumniModal.classList.add('hidden'), 1200);
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Add Alumni';
+            }
+        });
+
+        // ---- Edit Alumni Modal ----
+        const editAlumniModal = document.getElementById('editAlumniModalOverlay');
+
+        function openEditModal(id) {
+            const alumnus = allAlumni.find(a => a._id === id);
+            if (!alumnus) return;
+
+            document.getElementById('editAlumniId').value = id;
+            document.getElementById('editName').value = alumnus.name || '';
+            document.getElementById('editDepartment').value = alumnus.profile?.department || '';
+            document.getElementById('editGraduationYear').value = alumnus.profile?.graduationYear || '';
+            document.getElementById('editCompany').value = alumnus.profile?.currentCompany || '';
+            document.getElementById('editDesignation').value = alumnus.profile?.designation || '';
+            document.getElementById('editLocation').value = alumnus.profile?.location || '';
+            document.getElementById('editSkills').value = (alumnus.profile?.skills || []).join(', ');
+            document.getElementById('editLinkedin').value = alumnus.profile?.linkedin || '';
+
+            document.getElementById('editAlumniErrorBox').classList.add('hidden');
+            document.getElementById('editAlumniSuccessBox').classList.add('hidden');
+            editAlumniModal.classList.remove('hidden');
+        }
+
+        document.getElementById('closeEditAlumniModal').addEventListener('click', () => editAlumniModal.classList.add('hidden'));
+        editAlumniModal.addEventListener('click', (e) => { if (e.target === editAlumniModal) editAlumniModal.classList.add('hidden'); });
+
+        document.getElementById('editAlumniForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorBox = document.getElementById('editAlumniErrorBox');
+            const successBox = document.getElementById('editAlumniSuccessBox');
+            errorBox.classList.add('hidden');
+            successBox.classList.add('hidden');
+
+            const id = document.getElementById('editAlumniId').value;
+            const payload = {
+                name: document.getElementById('editName').value.trim(),
+                department: document.getElementById('editDepartment').value.trim(),
+                graduationYear: document.getElementById('editGraduationYear').value ? Number(document.getElementById('editGraduationYear').value) : null,
+                currentCompany: document.getElementById('editCompany').value.trim(),
+                designation: document.getElementById('editDesignation').value.trim(),
+                location: document.getElementById('editLocation').value.trim(),
+                skills: document.getElementById('editSkills').value.trim(),
+                linkedin: document.getElementById('editLinkedin').value.trim(),
+            };
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            try {
+                await apiPut(`/alumni/manage/${id}`, payload);
+                successBox.textContent = 'Alumni record updated successfully!';
+                successBox.classList.remove('hidden');
+                await loadAlumni();
+                setTimeout(() => editAlumniModal.classList.add('hidden'), 1200);
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Changes';
+            }
+        });
+
+        loadAlumni();
+    </script>
+</body></html>
